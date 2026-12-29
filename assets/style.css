@@ -1,9 +1,9 @@
-/* Toll's site (2026-10-16): the spacefs blueprint from the taste skill (spacefs.md, web.md "App site").
-   A cool off-white canvas, ink words with gray second lines, white frosted glass for the floating
-   controls, one black pill, the app's real screens. Toll's own parts: the icon, the screens and the
-   ember accent for links and checks. Google Sans, served from this site (OFL, fonts/OFL.txt).
-   No scripts and nothing loaded from other services: the menu is a popover, the story and the
-   reveals are CSS scroll-driven animations, the questions are <details>. */
+/* Toll's site (2026-12-28, version 2.0): the spacefs blueprint from the taste skill (spacefs.md, web.md
+   "App site") in Toll's own look (DESIGN.md, v9). White pages, ink words with quieter second lines, glass for
+   the floating controls, one ink pill, the app's real screens. The only color is in the photos.
+   Google Sans, served from this site (OFL, fonts/OFL.txt). No scripts and nothing loaded from other
+   services: the menu is a popover, the story and the reveals are CSS scroll-driven animations, the
+   questions are <details>. */
 
 @font-face {
   font-family: "Google Sans";
@@ -15,37 +15,37 @@
 }
 
 :root {
-  --canvas: #F7F8FA;
+  --canvas: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-2: #EEF0F3;
-  --ink: #0E0F12;
-  --ink-2: #686D78;          /* 4.9:1 on the canvas */
-  --ink-3: #8A8F99;          /* decoration only */
-  --hairline: #E0E3E8;
-  --accent: #B0461A;         /* Toll's ember as words: 5.2:1 on the canvas */
-  --ember: #D9581F;          /* checks and dots */
-  --primary: #0E0F12;
+  --well: #F1F1F3;           /* a picture's place */
+  --ink: #0B0B0C;
+  --ink-2: #66666B;          /* the quieter words: 5.7:1 on white, 5:1 in a well */
+  --ink-3: #A6A6AC;          /* decoration only */
+  --on-ink-2: #A9A9AE;       /* the quieter words on ink: 9:1 */
+  --hairline: #E3E3E7;
+  --proof: #F1F1F3;          /* the ground under the hero and the unlocked page */
+  --primary: #0B0B0C;
   --on-primary: #FFFFFF;
   --glass-fill: rgb(255 255 255 / .66);
-  --glass-rim: rgb(0 0 0 / .08);
+  --glass-rim: rgb(12 12 14 / .07);
   --glass-highlight: rgb(255 255 255 / .95);
   --control-fill: rgb(255 255 255 / .66);
   --control-fill-hover: rgb(255 255 255 / .9);
-  --control-border: rgb(15 23 42 / .09);
-  --control-border-hover: rgb(15 23 42 / .14);
+  --control-border: rgb(12 12 14 / .08);
+  --control-border-hover: rgb(12 12 14 / .14);
   --control-highlight: rgb(255 255 255 / .9);
   --panel-fill: rgb(255 255 255 / .92);
-  --shade: 15 23 42;
-  --dot-a: #4D6B99;
-  --dot-b: #C47A3A;
+  --shade: 12 12 14;
+  --dot: rgb(12 12 14);
 
   --font: "Google Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --r-sm: 12px;
   --r-md: 20px;
   --r-lg: 28px;
+  --r-stage: clamp(28px, 3vw, 40px);
   --r-pill: 9999px;
   --shadow-1: 0 0 0 .5px rgb(var(--shade) / .12), 0 1px 2px rgb(var(--shade) / .10);
-  --shadow-2: 0 0 0 .5px rgb(var(--shade) / .07), 0 1px 3px rgb(var(--shade) / .05), 0 10px 28px -12px rgb(var(--shade) / .16), inset 0 .5px 0 var(--glass-highlight);
+  --shadow-2: 0 1px 2px rgb(var(--shade) / .03), 0 4px 10px rgb(var(--shade) / .035), 0 18px 36px -20px rgb(var(--shade) / .14);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --ease-std: cubic-bezier(.4, 0, .2, 1);
   --dur-1: 160ms;
@@ -75,7 +75,7 @@ p { margin: 0; text-wrap: pretty; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 figure, blockquote { margin: 0; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
 ::selection { background: var(--primary); color: var(--on-primary); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 80; padding: 12px 18px; border-radius: var(--r-pill); background: var(--primary); color: var(--on-primary); font-size: 14px; font-weight: 500; }
@@ -96,7 +96,7 @@ figure, blockquote { margin: 0; }
 .num { font-variant-numeric: tabular-nums; }
 .two-tone > * { display: block; }
 .two-tone > :last-child { color: var(--ink-2); }
-.link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .link:hover { text-decoration-thickness: 2px; }
 
 /* ---------- layout ---------- */
@@ -106,7 +106,7 @@ figure, blockquote { margin: 0; }
 .head .lede { max-width: 560px; }
 .head.center { margin-inline: auto; justify-items: center; text-align: center; }
 .card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-2); }
-.phone { width: var(--pw, 280px); filter: drop-shadow(0 26px 30px rgb(var(--shade) / .16)) drop-shadow(0 4px 8px rgb(var(--shade) / .08)); }
+.phone { width: var(--pw, 280px); filter: drop-shadow(0 26px 30px rgb(var(--shade) / .18)) drop-shadow(0 4px 8px rgb(var(--shade) / .08)); }
 
 /* ---------- glass and buttons ---------- */
 .glass-control { background: var(--control-fill); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); border: 1px solid var(--control-border); box-shadow: inset 0 1px 0 var(--control-highlight), 0 1px 2px rgb(var(--shade) / .05); transition: background-color .2s, border-color .2s; }
@@ -137,7 +137,7 @@ figure, blockquote { margin: 0; }
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(var(--shade) / .05), 0 0 0 1px var(--control-border);
   font-size: 12px; line-height: 16px; color: var(--ink-2);
 }
-.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ember); flex: none; }
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; }
 .arrow { transition: transform var(--dur-2) var(--ease-out); }
 a:hover .arrow { transform: translateX(4px); }
 
@@ -170,7 +170,7 @@ a:hover .arrow { transform: translateX(4px); }
   width: min(520px, 100vw - 32px); height: auto; max-height: calc(100svh - var(--nav-top) - 16px); overflow: clip auto;
   border-radius: 28px; color: var(--ink); background: var(--panel-fill);
   -webkit-backdrop-filter: blur(32px) saturate(1.7); backdrop-filter: blur(32px) saturate(1.7);
-  box-shadow: inset 0 1px 0 var(--control-highlight), 0 0 0 1px var(--control-border), 0 32px 80px -32px rgb(30 45 80 / .4);
+  box-shadow: inset 0 1px 0 var(--control-highlight), 0 0 0 1px var(--control-border), 0 32px 80px -32px rgb(var(--shade) / .36);
   interpolate-size: allow-keywords;
   transition: width .25s var(--ease-std), height .25s var(--ease-std), opacity .25s var(--ease-std), overlay .25s allow-discrete, display .25s allow-discrete;
 }
@@ -193,18 +193,20 @@ a:hover .arrow { transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .menu, .menu .item { transition: none; } }
 
 /* ---------- hero ---------- */
-.hero { position: relative; isolation: isolate; padding-top: calc(env(safe-area-inset-top, 0px) + clamp(120px, 14vw, 168px)); }
+.hero { position: relative; isolation: isolate; padding-top: calc(env(safe-area-inset-top, 0px) + clamp(116px, 10.5vw, 152px)); }
 .hero-field {
   position: absolute; inset: 0 0 auto; height: min(980px, 100%); z-index: -1; pointer-events: none;
-  background-image: radial-gradient(circle at center, var(--dot-a) 1px, transparent 1.4px), radial-gradient(circle at center, var(--dot-b) 1px, transparent 1.4px);
-  background-size: 18px 18px, 18px 18px; background-position: 0 0, 9px 9px; opacity: .28;
+  background-image: radial-gradient(circle at center, var(--dot) 1px, transparent 1.4px);
+  background-size: 18px 18px; opacity: .13;
   -webkit-mask-image: radial-gradient(60% 55% at 50% 38%, #000 0%, transparent 100%); mask-image: radial-gradient(60% 55% at 50% 38%, #000 0%, transparent 100%);
 }
 .hero-copy { display: grid; justify-items: center; text-align: center; gap: 22px; }
-.hero-copy .lede { margin-top: 4px; }
+.hero-copy .lede { margin-top: 4px; max-width: 620px; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 12px; margin-top: 8px; }
-.hero-phone { display: flex; justify-content: center; margin-top: clamp(48px, 6vw, 72px); }
-.hero-phone .phone { --pw: min(320px, 76vw); }
+/* The phone stands on a quiet ground. */
+.hero-stage { padding-inline: var(--gutter); margin-top: clamp(40px, 4.4vw, 64px); }
+.hero-ground { display: grid; justify-items: center; align-items: center; max-width: var(--max); margin-inline: auto; overflow: hidden; border-radius: var(--r-stage); background: var(--proof); }
+.hero-shot { width: min(600px, 110%); max-width: none; margin-block: clamp(-8px, -1vw, 0px) clamp(-28px, -2vw, -14px); }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 @keyframes drift { to { transform: translateY(-40px); opacity: .5; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -214,79 +216,83 @@ a:hover .arrow { transform: translateX(4px); }
   }
 }
 
-/* ---------- the product story: the phone stays while the steps go by ---------- */
+/* ---------- the product story: the phone stays while the steps go by, and the ground takes the lock's
+   own color: a well while you choose, ink while the apps are locked, the well again once they are unlocked. Each
+   step rises over the one before it along one clean edge. ---------- */
+.on-well { --ground: var(--well); --speck: rgb(12 12 14 / .1); }
+.on-ink { --ground: var(--ink); --speck: rgb(255 255 255 / .1); }
+.on-proof { --ground: var(--proof); --speck: rgb(12 12 14 / .12); }
+.shot { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; background-color: var(--ground); }
+.shot img { width: auto; max-width: none; height: var(--shot, 100%); }
 .story-steps { display: grid; gap: clamp(48px, 8vw, 72px); max-width: 520px; margin-inline: auto; }
 .story-step { display: grid; justify-items: center; gap: 28px; }
-.step-phone { --pw: min(280px, 72vw); }
+.story-step .shot { width: 100%; height: clamp(460px, 128vw, 620px); border-radius: var(--r-stage); --shot: 103%; }
 .step-text { display: grid; gap: 10px; width: 100%; }
 .step-text p:last-child { color: var(--ink-2); }
-.step-num { font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.step-num { font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .story-stage { display: none; }
 @media (min-width: 960px) {
-  .story-steps { max-width: 920px; gap: 72px; }
-  .story-step { grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 64px; }
-  .story-step .step-phone { --pw: 260px; }
+  .story-steps { max-width: none; gap: 32px; }
+  .story-step { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; justify-items: start; gap: 72px; }
+  .story-step .step-text { max-width: 460px; }
+  .story-step .shot { height: 700px; --shot: 98%; }
 }
-@keyframes stage-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes stage-rise { from { transform: translateY(72px); } to { transform: none; } }
 @keyframes stage-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes stage-drift { to { background-position: 0 -252px, 9px -243px; } }
+@keyframes stage-drift { to { background-position: 0 -252px; } }
+@keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* The step underneath ends where the next one begins, so no edge of it shows at the rounded corners. */
+@keyframes covered { from { clip-path: inset(0 0 -2px 0); } to { clip-path: inset(0 0 calc(100% - 2px) 0); visibility: hidden; } }
 @keyframes cap-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes cap-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
 @keyframes cap-in-out { 0% { opacity: 0; transform: translateY(14px); } 20%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-14px); } }
 .stage-pin { position: relative; isolation: isolate; }
-.stage-phone .phone { position: absolute; inset: 0; --pw: 100%; }
-.stage-dots, .stage-progress, .stage-captions { display: none; }
+.stage-box { position: relative; overflow: hidden; border-radius: var(--r-stage); }
+/* The dots behind the phone move at their own pace: the depth. */
+.stage-box .shot { position: absolute; inset: 0; background-image: radial-gradient(circle at center, var(--speck) 1px, transparent 1.4px); background-size: 18px 18px; }
+.stage-progress, .stage-captions { display: none; }
 
 /* Desktop: the steps go by on the left, the phone stays on the right and shows each step's screen. */
 @supports (timeline-scope: --s1) and (animation-timeline: view()) {
   @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-    .story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; timeline-scope: --s1, --s2, --s3, --s4; }
-    .story-steps { gap: 0; max-width: 460px; margin: 0; justify-self: end; }
-    .story-step { grid-template-columns: minmax(0, 1fr); min-height: 78vh; align-content: center; justify-items: start; }
-    .story-step .step-phone { display: none; }
+    .story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; timeline-scope: --s1, --s2, --s3, --s4; }
+    .story-steps { gap: 0; max-width: 440px; margin: 0; }
+    .story-step { grid-template-columns: minmax(0, 1fr); min-height: 82vh; align-content: center; justify-items: start; }
+    .story-step .shot { display: none; }
     .story-step:nth-child(1) { view-timeline-name: --s1; }
     .story-step:nth-child(2) { view-timeline-name: --s2; }
     .story-step:nth-child(3) { view-timeline-name: --s3; }
     .story-step:nth-child(4) { view-timeline-name: --s4; }
     .story-stage { display: block; }
-    .stage-pin { --ph: min(625px, calc(100svh - 150px)); position: sticky; top: calc((100svh - var(--ph)) / 2 + 30px); }
-    .stage-phone {
-      position: relative; width: calc(var(--ph) * 600 / 1251); height: var(--ph); margin-inline: auto;
-      animation: stage-rise linear both; animation-timeline: --s1; animation-range: entry 0% entry 60%;
-    }
-    .stage-phone .s2, .stage-phone .s3, .stage-phone .s4 { animation: stage-in linear both; animation-range: cover 33% cover 45%; }
-    .stage-phone .s2 { animation-timeline: --s2; }
-    .stage-phone .s3 { animation-timeline: --s3; }
-    .stage-phone .s4 { animation-timeline: --s4; }
+    .stage-pin { --ph: min(760px, calc(100svh - 136px)); position: sticky; top: calc((100svh - var(--ph)) / 2 + 34px); }
+    .stage-box { height: var(--ph); animation: stage-rise linear both; animation-timeline: --s1; animation-range: entry 0% entry 60%; }
+    .stage-box .shot { --shot: 97%; }
+    .stage-box .s1 { animation: covered linear forwards; animation-timeline: --s2; animation-range: cover 22% cover 46%; }
+    .stage-box .s2, .stage-box .s3 { animation: wipe linear both, covered linear forwards; animation-range: cover 22% cover 46%; }
+    .stage-box .s2 { animation-timeline: --s2, --s3; }
+    .stage-box .s3 { animation-timeline: --s3, --s4; }
+    .stage-box .s4 { animation: wipe linear both; animation-timeline: --s4; animation-range: cover 22% cover 46%; }
   }
 }
 
-/* Phones: the phone is pinned to the screen while the story scrolls by underneath. Its screen
-   changes at each quarter of the scroll, the caption under it follows, the bar at the top fills
-   step by step, and the dots behind it move at their own pace (the depth). The steps' own text
-   stays in the page for screen readers; the pinned copy is hidden from them. */
+/* Phones: the phone is pinned to the screen while the story scrolls by underneath. Its screen and its
+   ground change at each quarter of the scroll, the caption under it follows, and the bar at the top fills
+   step by step. The steps' own text stays in the page for screen readers; the pinned copy is hidden
+   from them. */
 @supports (view-timeline-name: --a) and (animation-timeline: view()) {
   @media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
     .story .head { margin-bottom: 0; }
-    .story-grid { display: grid; view-timeline-name: --story; }
+    .story-grid { display: grid; view-timeline-name: --story; margin-inline: calc(-1 * var(--gutter)); }
     .story-steps, .story-stage { grid-area: 1 / 1; }
     .story-steps { gap: 0; max-width: none; margin: 0; }
     .story-step { height: 80svh; }
-    .story-step .step-phone { display: none; }
+    .story-step .shot { display: none; }
     .story-step .step-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .story-stage { display: block; }
     .stage-pin {
       position: sticky; top: 0; height: 100svh;
-      display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 18px;
-      padding: calc(env(safe-area-inset-top, 0px) + 84px) 0 calc(env(safe-area-inset-bottom, 0px) + 20px);
-    }
-    .stage-dots {
-      display: block; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background-image: radial-gradient(circle at center, var(--dot-a) 1px, transparent 1.4px), radial-gradient(circle at center, var(--dot-b) 1px, transparent 1.4px);
-      background-size: 18px 18px, 18px 18px; background-position: 0 0, 9px 9px; opacity: .42;
-      -webkit-mask-image: radial-gradient(72% 46% at 50% 44%, #000 0%, transparent 100%); mask-image: radial-gradient(72% 46% at 50% 44%, #000 0%, transparent 100%);
-      animation: stage-drift linear both; animation-timeline: --story; animation-range: cover 0% cover 100%;
+      display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 16px;
+      padding: calc(env(safe-area-inset-top, 0px) + 80px) 0 calc(env(safe-area-inset-bottom, 0px) + 16px);
     }
     .stage-progress { display: flex; gap: 6px; width: min(220px, 58vw); }
     .stage-progress span { flex: 1; height: 3px; border-radius: 3px; background: var(--hairline); overflow: hidden; }
@@ -295,19 +301,20 @@ a:hover .arrow { transform: translateX(4px); }
     .stage-progress span:nth-child(2) i { animation-range: contain 25% contain 50%; }
     .stage-progress span:nth-child(3) i { animation-range: contain 50% contain 75%; }
     .stage-progress span:nth-child(4) i { animation-range: contain 75% contain 100%; }
-    .stage-phone { position: relative; height: 100%; max-width: 72vw; aspect-ratio: 600 / 1251; animation: stage-rise linear both; animation-timeline: --story; animation-range: entry 0% entry 70%; }
-    .stage-phone .s2, .stage-phone .s3, .stage-phone .s4 { animation: stage-in linear both; animation-timeline: --story; }
-    .stage-phone .s2 { animation-range: contain 22% contain 28%; }
-    .stage-phone .s3 { animation-range: contain 47% contain 53%; }
-    .stage-phone .s4 { animation-range: contain 72% contain 78%; }
-    .stage-captions { display: grid; width: min(100% - 2 * var(--gutter), 460px); min-height: 150px; }
+    .stage-box { width: min(100% - 24px, 520px); height: 100%; animation: stage-rise linear both; animation-timeline: --story; animation-range: entry 0% entry 70%; }
+    .stage-box .shot { --shot: 104%; animation: stage-drift linear both, wipe linear both, covered linear forwards; animation-timeline: --story, --story, --story; }
+    .stage-box .s1 { animation-name: stage-drift, none, covered; animation-range: cover 0% cover 100%, contain 0% contain 1%, contain 20% contain 29%; }
+    .stage-box .s2 { animation-range: cover 0% cover 100%, contain 20% contain 29%, contain 45% contain 54%; }
+    .stage-box .s3 { animation-range: cover 0% cover 100%, contain 45% contain 54%, contain 70% contain 79%; }
+    .stage-box .s4 { animation-name: stage-drift, wipe, none; animation-range: cover 0% cover 100%, contain 70% contain 79%, contain 99% contain 100%; }
+    .stage-captions { display: grid; width: min(100% - 2 * var(--gutter), 460px); }
     .stage-cap { grid-area: 1 / 1; display: grid; gap: 6px; align-content: start; justify-items: center; text-align: center; animation: linear both; animation-timeline: --story; }
     .stage-cap .heading { font-size: 22px; }
-    .stage-cap p:last-child { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
-    .stage-cap.c1 { animation-name: cap-out; animation-range: contain 21% contain 27%; }
-    .stage-cap.c2 { animation-name: cap-in-out; animation-range: contain 23% contain 52%; }
-    .stage-cap.c3 { animation-name: cap-in-out; animation-range: contain 48% contain 77%; }
-    .stage-cap.c4 { animation-name: cap-in; animation-range: contain 73% contain 79%; }
+    .stage-cap p:last-child { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+    .stage-cap.c1 { animation-name: cap-out; animation-range: contain 20% contain 26%; }
+    .stage-cap.c2 { animation-name: cap-in-out; animation-range: contain 23% contain 51%; }
+    .stage-cap.c3 { animation-name: cap-in-out; animation-range: contain 48% contain 76%; }
+    .stage-cap.c4 { animation-name: cap-in; animation-range: contain 73% contain 80%; }
   }
 }
 
@@ -334,21 +341,22 @@ a:hover .arrow { transform: translateX(4px); }
 /* ---------- features: a real screen on each card ---------- */
 .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .feature { overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-.feature-well { height: clamp(300px, 30vw, 380px); background: var(--surface-2); display: flex; justify-content: center; align-items: flex-start; padding-top: 36px; overflow: hidden; }
-.feature-well .phone { --pw: min(280px, 64vw); flex: none; }
+/* The well ends 1.178 phone widths down the phone: between two lines on all four screens, never through a word. */
+.feature-well { --pw: min(360px, 40vw); --pad: 36px; height: calc(var(--pad) + var(--pw) * 1.178); background: var(--well); display: flex; justify-content: center; align-items: flex-start; padding-top: var(--pad); overflow: hidden; }
+.feature:nth-child(-n+2) .feature-well { padding-top: calc(var(--pad) + var(--pw) * .028); }
+.feature-well .phone { flex: none; }
 .feature-text { display: grid; gap: 10px; align-content: start; padding: 26px 28px 30px; }
 .feature-text p:last-child { color: var(--ink-2); }
-.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; margin-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--hairline); }
-.notes li { display: grid; gap: 8px; align-content: start; padding-top: 24px; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; margin-top: clamp(40px, 5vw, 56px); }
+.notes li { display: grid; gap: 8px; align-content: start; padding-top: 24px; border-top: 1px solid var(--hairline); }
 .notes h3 { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
 .notes p { font-size: 16px; color: var(--ink-2); }
 .notes .off { margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--ink); }
 @media (max-width: 759px) {
   .feature-grid { grid-template-columns: 1fr; }
-  .feature-well { height: 320px; }
-  .feature-well .phone { --pw: 240px; }
-  .notes { grid-template-columns: 1fr; border-top: 0; }
-  .notes li { border-top: 1px solid var(--hairline); padding: 22px 0 4px; }
+  .feature-well { --pw: min(290px, 76vw); --pad: 30px; }
+  .notes { grid-template-columns: 1fr; gap: 22px; }
+  .notes li { padding-top: 22px; }
 }
 
 /* ---------- plans: the paywall's three, the yearly one first ---------- */
@@ -359,14 +367,19 @@ a:hover .arrow { transform: translateX(4px); }
 .plan .amount .num { font-size: clamp(36px, 3.4vw, 44px); line-height: 1.1; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); margin-right: 4px; }
 .plan-note { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
 .plan .btn { width: 100%; }
-.plan.featured { box-shadow: 0 0 0 1.5px var(--ink), 0 10px 28px -12px rgb(var(--shade) / .22); }
+/* The one to choose is ink, as in the app. */
+.plan.featured { background: var(--ink); color: #fff; box-shadow: none; }
+.plan.featured .amount, .plan.featured .plan-note { color: var(--on-ink-2); }
+.plan.featured .amount .num { color: #fff; }
+.plan.featured .btn-primary { background: #fff; color: var(--ink); box-shadow: none; }
+.plan.featured :focus-visible { outline-color: #fff; }
 @media (min-width: 900px) { .plan.featured { order: 2; } .plans > .plan:nth-child(2) { order: 1; } .plans > .plan:nth-child(3) { order: 3; } }
 @media (max-width: 899px) { .plans { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
 .included { margin-top: 20px; padding: clamp(26px, 4vw, 36px); display: grid; gap: 20px; }
 .included h3 { font-size: 19px; font-weight: 500; }
 .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
 .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 16px; }
-.checks svg { width: 20px; height: 20px; margin-top: 3px; color: var(--ember); }
+.checks svg { width: 20px; height: 20px; margin-top: 3px; color: var(--ink); }
 @media (max-width: 759px) { .checks { grid-template-columns: 1fr; } }
 
 /* ---------- founder ---------- */
@@ -391,7 +404,7 @@ a:hover .arrow { transform: translateX(4px); }
 /* ---------- the last call ---------- */
 .final { padding-block: var(--section); }
 .final-inner { min-height: min(86svh, 820px); display: grid; align-content: center; justify-items: center; gap: clamp(32px, 4vw, 48px); text-align: center; }
-.fan { --side: clamp(118px, 15vw, 210px); --mid: clamp(134px, 17vw, 230px); position: relative; width: min(560px, 100%); height: calc(var(--mid) * 2.085 + 16px); }
+.fan { --side: clamp(118px, 15vw, 210px); --mid: clamp(134px, 17vw, 230px); position: relative; width: min(560px, 100%); height: calc(var(--mid) * 2.1 + 16px); }
 .fan .phone { position: absolute; bottom: 0; left: 50%; --pw: var(--side); }
 .fan .f1 { translate: -114% 0; rotate: -8deg; }
 .fan .f3 { translate: 14% 0; rotate: 8deg; }
